@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ハイブリッドアプリ開発ソリューション導入事例集 | Terabox Inc.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Noto+Sans+JP:wght@100..900&display=swap');
+        html, body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            background-color: #f8faff;
+            margin: 0; padding: 0;
+            height: 100%;
+            overflow: hidden;
+        }
+        #presentation-container {
+            width: 100%; height: 100%;
+            display: flex; flex-direction: column;
+            position: relative;
+        }
+        .slide {
+            display: none;
+            min-height: 100vh; width: 100%;
+            box-sizing: border-box;
+            position: absolute; top: 0; left: 0;
+            overflow-y: auto;
+            transition: opacity 0.4s ease-in-out;
+            padding-bottom: 140px;
+        }
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+        }
+        header.slide.active { justify-content: center; }
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .reveal-item.visible { opacity: 1; transform: translateY(0); }
+        #navigation {
+            position: fixed; bottom: 0; left: 0; width: 100%;
+            background: rgba(255,255,255,0.98);
+            border-top: 1px solid #e5e7eb;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
+            z-index: 100; backdrop-filter: blur(20px);
+        }
+        #progress-bar {
+            height: 4px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+        .toc-link { text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+        .asis-box { border: 2px solid #ef4444; background: rgba(239, 68, 68, 0.05); }
+        .tobe-box { border: 2px solid #10b981; background: rgba(16, 185, 129, 0.05); }
+        .arrow-box { font-size: 3rem; color: #3b82f6; font-weight: bold; }
+        .pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.75rem; border-radius: 9999px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(10px); }
+    </style>
+</head>
+<body class="antialiased">
+
+<div id="presentation-container">
+
+    <header class="slide bg-gradient-to-br from-slate-900 via-indigo-900 to-purple-900 text-white">
+        <div class="max-w-6xl mx-auto px-6 py-20 text-center">
+            <div class="mb-8 inline-block border border-white/30 rounded-full px-6 py-2 bg-white/10 backdrop-blur-sm">
+                <p class="text-sm md:text-base font-medium tracking-wide">テラボックス株式会社 | Terabox Inc.</p>
+            </div>
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6">ハイブリッドアプリ開発導入事例集</h1>
+            <p class="text-xl md:text-3xl font-light opacity-90">AS-IS (現状課題) → TO-BE (解決策・価値創出)</p>
+            <div class="mt-10 flex flex-wrap justify-center gap-3 text-sm">
+                <span class="pill">作成日：2026年1月22日</span>
+                <span class="pill">版：Ver. 1.4 (最新事例統合版)</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="slide bg-white">
+        <div class="max-w-6xl mx-auto px-6 py-16 w-full text-left">
+            <p class="text-sm font-semibold uppercase tracking-widest text-indigo-600">CONTENTS</p>
+            <h2 class="text-3xl md:text-5xl font-bold mt-2">目次</h2>
+            <div class="mt-10 grid md:grid-cols-2 gap-6">
+                <div class="p-6 rounded-2xl border bg-slate-50">
+                    <h3 class="text-xl font-bold mb-4">戦略とコンセプト</h3>
+                    <ol class="space-y-2 text-lg">
+                        <li><a class="toc-link" onclick="showSlide(2)">1. 開発コンセプト（AS-IS → TO-BE）</a></li>
+                        <li><a class="toc-link" onclick="showSlide(3)">2. 審査対策とユニバーサルUX戦略</a></li>
+                    </ol>
+                </div>
+                <div class="p-6 rounded-2xl border bg-slate-50">
+                    <h3 class="text-xl font-bold mb-4">実装実績と成果</h3>
+                    <ol class="space-y-2 text-lg">
+                        <li><a class="toc-link" onclick="showSlide(4)">3. 業界別実績（マッチング・配送・健康管理）</a></li>
+                        <li><a class="toc-link" onclick="showSlide(5)">4. 定量成果と技術スタック</a></li>
+                        <li><a class="toc-link" onclick="showSlide(6)">5. クロージング：共創に向けたご提案</a></li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide bg-slate-50">
+        <div class="max-w-6xl mx-auto px-6 py-16 w-full">
+            <p class="text-sm font-semibold uppercase tracking-widest text-indigo-600">CONCEPT</p>
+            <h2 class="text-3xl md:text-5xl font-bold mt-2">開発コンセプト：UX革新と運用スピードの追求</h2>
+            <div class="mt-10 grid md:grid-cols-[1fr,auto,1fr] gap-6 items-center text-left">
+                <div class="asis-box p-8 rounded-2xl">
+                    <h3 class="text-xl font-bold text-red-600 mb-4">AS-IS (現状課題)</h3>
+                    <ul class="space-y-3 text-gray-800 text-sm">
+                        <li class="reveal-item flex items-start gap-2"><span>✗</span><span>情報過多で複雑なUIによるユーザーの離脱</span></li>
+                        <li class="reveal-item flex items-start gap-2"><span>✗</span><span>Webのみの構成によるストア審査リジェクトリスク</span></li>
+                        <li class="reveal-item flex items-start gap-2"><span>✗</span><span>更新のたびに再審査が必要で運用に時間がかかる</span></li>
+                    </ul>
+                </div>
+                <div class="arrow-box">→</div>
+                <div class="tobe-box p-8 rounded-2xl">
+                    <h3 class="text-xl font-bold text-green-600 mb-4">TO-BE (解決策)</h3>
+                    <ul class="space-y-3 text-gray-800 text-sm">
+                        <li class="reveal-item flex items-start gap-2"><span>✓</span><span>直感的に理解できるユニバーサルデザイン</span></li>
+                        <li class="reveal-item flex items-start gap-2"><span>✓</span><span>ネイティブ基盤統合で審査を確実にクリア</span></li>
+                        <li class="reveal-item flex items-start gap-2"><span>✓</span><span>ハイブリッド化による即時コンテンツ更新</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide bg-white">
+        <div class="max-w-6xl mx-auto px-6 py-16 w-full text-left">
+            <p class="text-sm font-semibold uppercase tracking-widest text-indigo-600">DESIGN STRATEGY</p>
+            <h2 class="text-3xl md:text-5xl font-bold mt-2">審査通過とユーザビリティの高度な統合</h2>
+            <div class="mt-10 grid md:grid-cols-2 gap-10">
+                <div class="space-y-6">
+                    <div class="p-6 rounded-2xl bg-blue-50 border border-blue-100">
+                        <h3 class="text-xl font-bold text-blue-900 mb-2">直感的なインターフェース設計</h3>
+                        <p class="text-sm text-gray-700 leading-relaxed">大きな文字、高コントラストな配色、そして操作を本能的に理解させるアイコン（スキューモーフィズム）を採用。幅広い年齢層に対応します。</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-indigo-50 border border-indigo-100">
+                        <h3 class="text-xl font-bold text-indigo-900 mb-2">OS標準機能のネイティブ実装</h3>
+                        <p class="text-sm text-gray-700 leading-relaxed">生体認証ログインや高精度な位置情報追跡、プッシュ通知をネイティブ層で実装。OSの性能をフルに引き出し、アプリの信頼性を高めます。</p>
+                    </div>
+                </div>
+                <div class="p-8 rounded-3xl bg-slate-100 border-2 border-dashed border-slate-300 flex items-center justify-center text-center">
+                    <p class="text-gray-500 italic">【デザイン原則の実装例】<br>単一タスク画面設計と視覚的な状態フィードバック</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide bg-slate-900 text-white">
+        <div class="max-w-6xl mx-auto px-6 py-16 w-full text-left">
+            <p class="text-sm font-semibold uppercase tracking-widest text-blue-400">IMPLEMENTATION CASES</p>
+            <h2 class="text-3xl md:text-5xl font-bold mt-2">多様な業界で実証された信頼の実績</h2>
+            <div class="mt-10 grid md:grid-cols-3 gap-6 text-center">
+                <div class="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+                    <div class="mb-4">
+                        <img src="matching-case.png" alt="地域配送・マッチング事例" class="w-full h-32 object-cover rounded-lg mb-3">
+                    </div>
+                    <h3 class="text-lg font-bold text-blue-300 mb-3">地域配送・マッチング</h3>
+                    <p class="text-xs opacity-70 mb-4">(デリバリーサービス実績)</p>
+                    <ul class="text-xs space-y-2 opacity-90 text-left">
+                        <li>・リアルタイムGPS追跡による安心感</li>
+                        <li>・本人認証(QR/番号)のネイティブ実装</li>
+                        <li>・柔軟な注文UIと評価システムの統合</li>
+                    </ul>
+                </div>
+                <div class="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+                    <div class="mb-4">
+                        <img src="case_image-001.png" alt="健康管理・社会活動事例" class="w-full h-32 object-cover rounded-lg mb-3">
+                    </div>
+                    <h3 class="text-lg font-bold text-emerald-300 mb-3">健康管理・社会活動</h3>
+                    <p class="text-xs opacity-70 mb-4">(行政公式アプリ実績)</p>
+                    <ul class="text-xs space-y-2 opacity-90 text-left">
+                        <li>・SMS連携による4桁コード認証</li>
+                        <li>・活動チームのマッチングと管理機能</li>
+                        <li>・高齢者に優しいアクセシビリティ設計</li>
+                    </ul>
+                </div>
+                <div class="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+                    <div class="mb-4">
+                        <img src="case_image-002.png" alt="ビジネスインフラ・WEB事例" class="w-full h-32 object-cover rounded-lg mb-3">
+                    </div>
+                    <h3 class="text-lg font-bold text-purple-300 mb-3">ビジネスインフラ・WEB</h3>
+                    <p class="text-xs opacity-70 mb-4">(不動産・ポータル実績)</p>
+                    <ul class="text-xs space-y-2 opacity-90 text-left">
+                        <li>・生体認証による強固なセキュリティ</li>
+                        <li>・ブランド価値を高めるイラストシステム</li>
+                        <li>・膨大なデータの階層化と高速検索</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="mt-8 text-center">
+                <div class="inline-block p-6 rounded-2xl bg-gradient-to-r from-blue-500/10 to-purple-500/10 border border-white/20 backdrop-blur-sm">
+                    <div class="mb-4">
+                        <img src="case_image-003.png" alt="AIマッチングプラットフォーム事例" class="w-full max-w-md h-40 object-cover rounded-lg mb-3">
+                    </div>
+                    <h3 class="text-xl font-bold text-cyan-300 mb-3">AIインテリジェント・マッチング</h3>
+                    <p class="text-sm opacity-80 mb-4">(Kado-AI.com 技術実装事例)</p>
+                    <ul class="text-sm space-y-2 opacity-90 text-left max-w-md mx-auto">
+                        <li>・LLMベースの高度なマッチングアルゴリズム</li>
+                        <li>・リアルタイム学習による精度向上</li>
+                        <li>・クロスプラットフォーム統合ソリューション</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide bg-white">
+        <div class="max-w-6xl mx-auto px-6 py-16 w-full text-left">
+            <p class="text-sm font-semibold uppercase tracking-widest text-indigo-600">RESULTS & TECH</p>
+            <h2 class="text-3xl md:text-5xl font-bold mt-2">定量的な導入効果と強化技術スタック</h2>
+            <div class="mt-10 grid md:grid-cols-2 gap-8">
+                <div class="space-y-4">
+                    <h3 class="text-2xl font-bold text-gray-800">2025年 導入効果サマリー</h3>
+                    <div class="p-5 rounded-xl bg-emerald-50 border border-emerald-100 flex justify-between items-center">
+                        <span class="font-bold">専門エンジニア数</span><span class="text-2xl font-bold text-emerald-600">110名超</span>
+                    </div>
+                    <div class="p-5 rounded-xl bg-blue-50 border border-blue-100 flex justify-between items-center">
+                        <span class="font-bold">開発コスト削減率</span><span class="text-2xl font-bold text-blue-600">40-60%</span>
+                    </div>
+                    <div class="p-5 rounded-xl bg-purple-50 border border-purple-100 flex justify-between items-center">
+                        <span class="font-bold">ストア審査通過率</span><span class="text-2xl font-bold text-purple-600">100%</span>
+                    </div>
+                    <div class="mt-6 grid grid-cols-2 gap-4">
+                        <img src="case_image-004.png" alt="AIマッチング技術実装" class="w-full h-24 object-cover rounded-lg">
+                        <img src="case_image-005.png" alt="ハイブリッド開発事例" class="w-full h-24 object-cover rounded-lg">
+                        <img src="case_image-006.png" alt="プラットフォーム統合" class="w-full h-24 object-cover rounded-lg">
+                        <img src="case_image-007.png" alt="ネイティブ機能実装" class="w-full h-24 object-cover rounded-lg">
+                    </div>
+                </div>
+                <div class="p-8 rounded-3xl bg-slate-900 text-white shadow-xl">
+                    <h3 class="text-2xl font-bold mb-6 border-b border-white/20 pb-4">ハイブリッド開発技術の強み</h3>
+                    <div class="space-y-5 text-sm">
+                        <p><span class="text-blue-400 font-bold">■ Platform Core:</span> Swift / Kotlin. 生体認証API, ネイティブ通知, セキュア・ストレージ実装.</p>
+                        <p><span class="text-purple-400 font-bold">■ Hybrid Interface:</span> 高速JSBridge, ローカルアセットキャッシュ戦略によるネイティブ級の操作感.</p>
+                        <p><span class="text-emerald-400 font-bold">■ Intelligence:</span> AIマッチングエンジン, LLMプロファイル解析とのシームレスな統合.</p>
+                    </div>
+                    <div class="mt-6 grid grid-cols-2 gap-3">
+                        <img src="case_image-008.png" alt="AI技術実装" class="w-full h-20 object-cover rounded-lg">
+                        <img src="case_image-009.png" alt="プラットフォーム統合" class="w-full h-20 object-cover rounded-lg">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide bg-gradient-to-br from-indigo-900 via-purple-900 to-slate-900 text-white">
+        <div class="max-w-5xl mx-auto px-6 py-20 text-center">
+            <div class="mb-6 inline-block border border-yellow-400/50 rounded-full px-6 py-2 bg-yellow-400/10 backdrop-blur-sm">
+                <p class="text-sm md:text-base font-bold tracking-wide text-yellow-300">⚡ AI時代の新しいモバイル戦略</p>
+            </div>
+            <h2 class="text-3xl md:text-5xl font-extrabold mb-8 leading-tight">今日の決断が、<br/>次世代のスタンダードを創る</h2>
+            <p class="text-xl md:text-2xl font-light opacity-90 mb-10 leading-relaxed">
+                確実な審査通過と、圧倒的な使いやすさ。<br/>
+                テラボックスが貴社のビジネス価値を最大化します。
+            </p>
+            
+            <div class="mb-10 grid grid-cols-3 gap-4 max-w-4xl mx-auto">
+                <img src="case_image-003.png" alt="成功事例サマリー1" class="w-full h-24 object-cover rounded-lg">
+                <img src="case_image-010.png" alt="成功事例サマリー2" class="w-full h-24 object-cover rounded-lg">
+                <div class="flex items-center justify-center bg-white/10 rounded-lg backdrop-blur-sm">
+                    <p class="text-yellow-300 font-bold text-center">110+<br/>実績プロジェクト</p>
+                </div>
+            </div>
+            
+            <div class="mt-10 p-10 rounded-3xl bg-white/5 border-2 border-white/20 backdrop-blur-md text-left max-w-lg mx-auto">
+                <p class="text-xl font-bold text-yellow-300 mb-4 text-center">今後のアクション</p>
+                <ul class="space-y-3 text-sm opacity-90 text-center">
+                    <li>・審査対策・技術要件の無料診断</li>
+                    <li>・コア機能のプロトタイプ作成</li>
+                    <li>・AI活用マッチングロジックの策定</li>
+                </ul>
+            </div>
+            <p class="mt-12 text-sm opacity-60">© 2026 テラボックス株式会社 ｜ お問い合わせ：sales@terabox.jp</p>
+        </div>
+    </section>
+
+</div>
+
+<nav id="navigation">
+    <div id="progress-bar"></div>
+    <div class="flex items-center justify-between p-4 max-w-6xl mx-auto">
+        <div class="flex items-center gap-4 text-sm font-semibold text-gray-700">
+            Slide <span id="current-slide">1</span> / <span id="total-slides">7</span>
+        </div>
+        <div class="flex gap-2">
+            <button id="prev-btn" class="px-6 py-2 rounded-lg bg-gray-100 hover:bg-gray-200 transition-colors disabled:opacity-30">前へ</button>
+            <button id="next-btn" class="px-6 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition-colors">次へ</button>
+        </div>
+        <div class="hidden md:block text-xs text-gray-500">テラボックス株式会社 ｜ ハイブリッドアプリ開発導入事例集</div>
+    </div>
+</nav>
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    const currentSlideEl = document.getElementById('current-slide');
+    const totalSlidesEl = document.getElementById('total-slides');
+    const progressBar = document.getElementById('progress-bar');
+
+    function showSlide(index) {
+        slides.forEach(s => { s.classList.remove('active'); s.style.display = 'none'; });
+        slides[index].style.display = 'flex';
+        setTimeout(() => slides[index].classList.add('active'), 10);
+        
+        currentSlide = index;
+        currentSlideEl.textContent = index + 1;
+        progressBar.style.width = ((index + 1) / totalSlides * 100) + '%';
+        
+        document.getElementById('prev-btn').disabled = index === 0;
+        document.getElementById('next-btn').disabled = index === totalSlides - 1;
+
+        const items = slides[index].querySelectorAll('.reveal-item');
+        items.forEach((item, i) => {
+            item.classList.remove('visible');
+            setTimeout(() => item.classList.add('visible'), 200 + (i * 150));
+        });
+    }
+
+    document.getElementById('next-btn').addEventListener('click', () => { if(currentSlide < totalSlides - 1) showSlide(currentSlide + 1); });
+    document.getElementById('prev-btn').addEventListener('click', () => { if(currentSlide > 0) showSlide(currentSlide - 1); });
+    
+    document.addEventListener('keydown', (e) => {
+        if(e.key === 'ArrowRight' || e.key === ' ') showSlide(Math.min(currentSlide + 1, totalSlides - 1));
+        if(e.key === 'ArrowLeft') showSlide(Math.max(currentSlide - 1, 0));
+    });
+
+    totalSlidesEl.textContent = totalSlides;
+    showSlide(0);
+</script>
+</body>
+</html>
